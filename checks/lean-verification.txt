@@ -1,0 +1,23 @@
+24 December 2026 | Lean 4.32.2
+Local Lake build record for the accompanying Lean sources. The build used local mathlib and package paths in an
+isolated copy. The distributed lakefile.toml instead pins mathlib at
+905b95818eb32af7874a58b427f50c1711a5e96c for fresh installations.
+The mathlib dependency manifest matched the one at the pinned revision.
+Missing ProofWidgets front-end sources were restored at its locked revision
+inside the temporary build copy. No clean network install was tested.
+ℹ [2483/2485] Built ThreeHalo (11s)
+info: ThreeHalo.lean:634:0: 'ThreeHalo.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeHalo.lean:635:0: 'ThreeHalo.exact_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2484/2485] Built ThreeHaloStability (13s)
+info: ThreeHaloStability.lean:258:0: 'ThreeHalo.stability_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeHaloStability.lean:260:0: 'ThreeHalo.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeHaloStability.lean:261:0: 'ThreeHalo.equality_forces_zero_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2485 jobs).
+
+lake env leanchecker --fresh -v ThreeHalo
+replaying ThreeHalo with --fresh
+exit 0
+
+lake env leanchecker --fresh -v ThreeHaloStability
+replaying ThreeHaloStability with --fresh
+exit 0

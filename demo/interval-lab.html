@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>涂黑三段，能影响多长的数轴？ · ZLsq</title>
+<style>
+:root{--ink:#162c38;--muted:#506570;--sea:#006c61;--sage:#e6f3ef;--amber:#a34221;--apricot:#fff0e4;--line:#d8e1de;--light:#f7f7f2;--paper:#fffefb;--mono:Consolas,"Liberation Mono",monospace;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{background:var(--light);color:var(--ink);font:15px/1.6 var(--sans);margin:0;-webkit-text-size-adjust:100%}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid var(--line);border-radius:8px;line-height:1.45;padding:7px 13px;background:var(--paper);font-size:14px}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid #d48237;outline-offset:4px}button.primary{color:white;background:var(--sea);border-color:var(--sea);font-weight:600}button.primary:hover{background:#07584f}button[aria-pressed=true]{background:var(--sage);color:var(--sea);border-color:#96bdb4;font-weight:600}button.link{padding:5px;border:none;background:transparent;color:var(--sea);font-weight:600}button.link:hover{text-decoration:underline;text-underline-offset:4px}.small{font-size:13px;color:var(--muted)}a{color:var(--sea);text-underline-offset:3px}main{margin:auto;max-width:1270px;padding:0 clamp(16px,3vw,36px) 35px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.name{font-weight:700;letter-spacing:.09em;color:var(--sea);font-size:13px}.name i{display:inline-block;width:28px;height:12px;margin-right:10px;vertical-align:-1px;background:linear-gradient(90deg,var(--sea) 21%,transparent 21% 31%,var(--sea) 31% 56%,transparent 56% 66%,var(--sea) 66%)}.mast{padding:15px 0;border-bottom:1px solid var(--line)}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lede{padding:22px 0 21px}.lede h1{font-size:clamp(25px,3.2vw,38px);line-height:1.3;letter-spacing:-.02em;margin:0 0 9px;font-weight:700}.lede p{font-size:16px;color:var(--muted);margin:0;max-width:64em}.accent{color:var(--sea);font-weight:700}.board{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:16px;align-items:start}.card,.params,details{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}.card>.row,.params>.row,.padded{padding:17px 22px}.card .acts{border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:1fr 1.08fr 1.14fr;gap:4px;margin:0 22px;padding:18px 0 14px}.metric{padding-left:20px;border-left:1px solid var(--line)}.metric:first-child{border:0;padding-left:0}.metric em{font:600 clamp(28px,3vw,40px)/1.12 "Palatino Linotype",Georgia,serif;font-variant-numeric:tabular-nums;font-style:normal;display:block;margin:4px 0}.metric:nth-child(2) em{color:var(--sea)}.metric label{color:var(--muted);font-size:14px}.metric small{font-size:13px;color:var(--muted);display:block}.story{margin:0 22px;background:var(--sage);color:var(--sea);padding:8px 13px;line-height:1.65;border-radius:6px;font-size:14px}.scale{padding:3px 13px 0}#line{display:block;width:100%;touch-action:pan-y;cursor:crosshair;user-select:none;font-family:var(--sans)}.points{margin:0 21px 15px;font:14px/1.65 var(--mono);color:var(--muted);overflow-wrap:anywhere}.points b{color:var(--ink);margin-right:7px;font:500 13px var(--sans)}.row.probe{border-top:1px solid var(--line);align-items:flex-start;padding:16px 21px 17px;gap:18px}.probes{flex:1;min-width:200px}.ruler{display:flex;align-items:center;gap:11px;min-height:36px;font-size:14px}.ruler label{white-space:nowrap;min-width:47px}.ruler input{min-width:0;flex:1;accent-color:var(--sea);margin:0;width:100%;height:27px}.ruler output{min-width:55px;text-align:right;font:600 15px var(--mono)}.probe .ruler input{accent-color:var(--amber)}.probe .ruler output{color:var(--amber)}.score{border-radius:9px;min-width:219px;background:var(--apricot);padding:11px 15px;flex:1;max-width:305px}.score b{color:var(--amber);font-size:19px;font-variant-numeric:tabular-nums}.score .small{font-size:13px;color:#81442c;margin-bottom:3px}.score #best{border-top:1px solid #ecd4c2;margin-top:8px;padding-top:6px}.score #judge{background:white;border-radius:5px;padding:2px 7px;font-size:13px;color:var(--amber);font-weight:bold}.score #judge.ok{color:var(--sea)}.probes .bar{margin-top:8px;gap:12px}.probes .bar button{font-size:13px;padding:6px 10px}h2{font-size:17px;margin:0}h3{font-size:15px;margin:0 0 8px}.params>.row{padding-bottom:13px}.params .group{border-top:1px solid var(--line);margin:0 20px;padding:17px 0 15px}.params .group p{margin:5px 0 0}.params .ruler{min-height:37px}.params .ruler output{min-width:47px}.params .ruler label{min-width:32px}.params .wide{width:100%;margin-top:12px}.three{display:flex;overflow:hidden;border-radius:3px;margin-top:12px;gap:3px}.three div{height:7px;background:var(--ink)}.params .fixed{margin-top:4px}.param-note{padding:12px 20px 16px;background:#f3f6f4;color:var(--muted);font-size:13px}.param-note b{color:var(--sea)}details{margin-top:16px}summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:600;display:flex;align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:18px;color:var(--sea)}details[open] summary{border-bottom:1px solid var(--line)}details[open] summary:after{content:"−"}.expl{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}.formula{background:var(--sage);padding:12px 8px;text-align:center;font:italic 19px Georgia,serif;color:var(--sea);border-radius:7px}.explain p{margin:7px 0;font-size:14px}.piece{display:grid;grid-template-columns:50px auto 126px;gap:10px;align-items:center;font:14px/1.4 var(--mono);margin:9px 0}.piece label{font:italic 16px Georgia,serif}.piece span{text-align:right}.rail{position:relative;background:#f1f3f0;height:10px;border-radius:2px}.rail i{position:absolute;height:100%;border-radius:2px}.union{padding-top:10px;border-top:1px dashed #b8c9c3;font-weight:bold;color:var(--sea)}.nearwrap{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.nearwrap p{margin:0 0 10px;color:var(--muted);font-size:14px}.nearwrap .ruler{margin:9px 0}.result-box{background:var(--sage);color:var(--sea);padding:16px 18px;border-radius:10px}.result-box p{color:var(--sea);margin:4px 0}.result-box .huge{font:700 26px/1.3 "Palatino Linotype",Georgia,serif}.bar button.tight{font-size:13px}.foot{margin-top:16px;font-size:13px;color:var(--muted)}.foot p{margin:2px 0}.eq{font-family:Cambria,"Times New Roman",serif}.nowrap{white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:980px){.board{grid-template-columns:minmax(0,1fr) 264px;gap:12px}.ruler input{min-width:55px}.params .group{margin:0 15px}.score{min-width:197px;padding:10px 12px}.metric{padding-left:10px}.metric small{font-size:12px}.card>.row{padding:13px 17px}.metrics{margin:0 17px}.story{margin:0 17px}.metric em{font-size:29px}.params>.row{padding-left:15px;padding-right:15px}.row.probe{padding:14px 16px;gap:10px}.probes .bar{gap:6px}.probes .bar button{font-size:12px;padding:6px 7px}.expl{gap:18px}.piece{grid-template-columns:38px auto 112px;font-size:13px;gap:6px}}
+@media(max-width:830px){.board{grid-template-columns:1fr}.params{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;padding:0 18px}.params>.row,.param-note{grid-column:1/-1}.params>.row{padding:12px 0}.params .group{margin:0}.params .level{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;align-items:center}.level .wide{margin-top:0}.level p{grid-column:1/-1}.param-note{margin:0 -18px}.expl,.nearwrap{grid-template-columns:1fr}.mast{padding:10px 0}.lede{padding:17px 0}.lede p{font-size:15px}.card .acts{gap:9px}.acts .small{display:none}.probes .bar button{font-size:13px}.metric small{font-size:13px}.metric em{font-size:33px}.score{max-width:none}}
+@media(max-width:540px){main{padding:0 10px 25px}.mast .name{font-size:12px;letter-spacing:.04em}.name i{width:21px;margin-right:6px}.mast>div{gap:4px}.mast button{padding:5px 7px;font-size:13px}.lede h1{font-size:clamp(21.5px,6.15vw,28px)}.lede p{font-size:14px}.lede{padding:17px 3px}.metrics{margin:0 13px;gap:6px;padding:15px 0 10px;grid-template-columns:.9fr 1fr 1fr}.metric{padding-left:8px}.metric em{font-size:clamp(22px,6.25vw,31px)}.metric label,.metric small{font-size:12px}.metric small{line-height:1.4}.card>.row{padding:12px}.acts button{font-size:13px;padding:6px 10px}.story{font-size:13px;margin:0 12px;padding:8px 10px}.scale{padding:0 6px}.points{font-size:12px;margin:0 13px 11px}.row.probe{padding:13px}.score{flex-basis:100%}.params{display:block;padding:0 16px}.params .level{display:block}.level .wide{margin-top:11px}.param-note{margin:0 -16px}.probes .bar{justify-content:space-between}.probes .bar button{flex-grow:1}.ruler{min-height:32px}.padded{padding:13px}summary{font-size:15px;padding:13px 14px}.piece{grid-template-columns:36px auto 113px}.foot{font-size:12px}.params .group{padding:13px 0}.score #best{margin-top:4px}.formula{font-size:17px}}
+@media(max-width:370px){.name i{display:none}.mast button{font-size:12px}.acts .bar{gap:5px}.acts button{padding:6px 8px}.score{min-width:0}.metric em{font-size:21px}}
+@media print{body{background:white}main{max-width:none;padding:0}.board{grid-template-columns:1fr}.params,.mast button,.probes,.foot,.acts{display:none!important}.score{max-width:none}.card,details{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header class="row mast">
+<div class="name"><i></i>ZLsq · 测度与积分</div>
+<div class="bar"><button id="conceal" aria-pressed="false">先藏答案</button><button id="reset" class="link">重置</button></div>
+</header>
+<section class="lede">
+<h1>涂黑三段，能影响多长的数轴？</h1>
+<p>三段黑色总长 20。在任意点画一个以它为中心的窗口，只要有一种画法能让黑色占比<span class="accent">至少为 <span id="titleLevel">1/3</span></span>，就把这点标绿。<span id="question">绿色总长能超过 60 吗？</span></p>
+</section>
+<div class="board">
+<section class="card" aria-label="数轴与窗口">
+<div class="row acts">
+<div class="bar" role="group" aria-label="选择摆法">
+<button data-kind="one">连成一段</button>
+<button data-kind="equal">等长三段</button>
+<button data-kind="sample" aria-pressed="true">不等长三段</button>
+</div>
+<span class="small" id="kindText">黑段长为 4、6、10</span>
+</div>
+<div class="metrics">
+<div class="metric"><label>黑色总长</label><em>20</em><small id="blackCount">3 段黑色</small></div>
+<div class="metric"><label>绿色总长</label><em id="haloLen">61</em><small id="haloCount"></small></div>
+<div class="metric"><label>绿色 / 黑色</label><em id="factor">3.05</em><small id="cap"></small></div>
+</div>
+<div class="story" id="story"></div>
+<div class="scale"><svg xmlns="http://www.w3.org/2000/svg" id="line" role="slider" aria-label="拖动窗口中心，方向键可微调" tabindex="0" focusable="true"></svg></div>
+<div class="points" id="coords"></div>
+<div class="row probe">
+<div class="probes">
+<div class="ruler"><label for="x">中心 x</label><input id="x" type="range" step="0.01"><output for="x" id="xN"></output></div>
+<div class="ruler"><label for="r">半径 r</label><input id="r" type="range" step="0.01" min="0.01"><output for="r" id="rN"></output></div>
+<div class="bar"><button id="maximize">取最佳半径</button><button id="witness">看 x = 27 的例子</button></div>
+</div>
+<div class="score" aria-live="polite" aria-atomic="true">
+<div class="small" id="window"></div>
+<div class="row"><b id="share"></b><span id="judge"></span></div>
+<div class="small" id="best"></div>
+</div>
+</div>
+</section>
+<aside class="params">
+<div class="row"><h2>自己摆一摆</h2><span class="small">总长固定为 20</span></div>
+<div class="group">
+<h3>分配黑段长度</h3>
+<div class="ruler"><label for="a">左段</label><input id="a" type="range" min="1" max="18" step="0.01"><output id="aN" for="a"></output></div>
+<div class="ruler"><label for="b">中段</label><input id="b" type="range" min="1" max="18" step="0.01"><output id="bN" for="b"></output></div>
+<div class="ruler"><label>右段</label><span class="small" style="flex:1">余下的长度</span><output id="cN"></output></div>
+<div aria-hidden="true" class="three"><div id="s1"></div><div id="s2"></div><div id="s3"></div></div>
+</div>
+<div class="group"><h3>拉开白色间隙</h3>
+<div class="ruler"><label for="g">左隙</label><input id="g" type="range" min="0" max="55" step="0.01"><output id="gN" for="g"></output></div>
+<div class="ruler"><label for="h">右隙</label><input id="h" type="range" min="0" max="55" step="0.01"><output id="hN" for="h"></output></div>
+<p class="small">把间隙拉到 0，相接的黑段会自动合并。</p>
+</div>
+<div class="group level"><div class="row"><label for="alpha"><strong>黑色占比门槛</strong></label>
+<select id="alpha" aria-label="最低黑色占比"><option>1/6</option><option>1/4</option><option selected>1/3</option><option>2/5</option><option>1/2</option><option>3/5</option><option>2/3</option><option>3/4</option><option>4/5</option></select></div>
+<button class="wide primary" id="solve">摆成当前门槛下的最优形状</button>
+<p class="small">换一个门槛，观察等长三段是否仍然吃亏。</p></div>
+<div class="param-note"><b>试一试</b> &nbsp; 拖动橙色标记，在白隙里挑一点。改变窗口半径，看看能否让这点合格。</div>
+</aside>
+</div>
+<details id="derivation">
+<summary id="deriveName">为什么只要看六段中心区间？</summary>
+<div class="padded expl"><div>
+<div id="pieces"></div>
+<p class="small" id="pieceNote"></p>
+</div><div class="explain" id="reason"></div></div>
+</details>
+<details id="stability">
+<summary>只差一点就最优，端点能偏多远？</summary>
+<div class="padded nearwrap"><div>
+<h3>固定门槛 1/3，试一组恰好达到误差上界的摆法</h3>
+<p>把最左端对齐到 0。允许整体翻转后重新对齐，选取总偏差较小的朝向。绿色总长超过 60 时，六个端点相对最优位置的总偏差不超过损失长度的 20 倍。</p>
+<div class="ruler"><label for="epsilon">损失 ε</label><input id="epsilon" type="range" min="0" max="0.23" value="0.01" step="0.001"><output for="epsilon" id="epsN">0.01</output></div>
+<div class="bar"><button class="primary tight" id="nearExample">试试 60.99</button><button class="tight" id="applyLoss">应用这个损失</button></div>
+</div><div class="result-box">
+<h3>当前数轴与最优位置的比较</h3>
+<div id="distance" class="huge"></div><p id="distInfo"></p>
+<p class="small">最优端点为 0、4、15、21、44、54。<a href="../pdf/Halo-all-levels.pdf#page=4">稳定性证明</a></p>
+</div></div></details>
+<details id="ties">
+<summary>门槛改成 1/4，最优摆法有多少种？</summary>
+<div class="padded nearwrap"><div>
+<h3>拖动中间一段，另外四个长度跟着变</h3>
+<p>固定黑色总长 20。把门槛降到 1/4，等长三段可以达到上界，还有无穷多种不等长的摆法也能做到。</p>
+<div class="ruler"><label for="middle">中段</label><input id="middle" type="range" min="0" max="100" value="50" step="1"><output for="middle" id="middleN">5.56</output></div>
+<div class="bar"><button class="primary tight" id="useUnequal">试试不等长</button><button class="tight" id="useEqual">切换到等长</button></div>
+</div><div class="result-box"><h3>四分之一门槛下的最优长度</h3>
+<div class="huge">260 / 3 ≈ 86.67</div>
+<p id="tieReading"></p>
+<div class="three" aria-hidden="true"><div id="f1"></div><div id="f2"></div><div id="f3"></div></div>
+<p class="small">色条只比较三段黑色的长度。<a href="../pdf/Halo-all-levels.pdf#page=5">查看全部最优摆法</a></p></div></div>
+</details>
+<footer class="foot"><p>离线演示 · 显示值按需取近似数。绿色总长按区间并计算，有限个端点不影响长度。中心的最佳占比独立地检查每个端点到它的距离。</p>
+<p>题源及构造 <a href="https://theoremdb.org/statements/centered-maximal-three-interval-halo/" target="_blank" rel="noopener">TheoremDB P2546</a>　<a href="../pdf/Three-intervals.pdf">中文证明</a>　<a href="../pdf/Halo-all-levels.pdf">任意门槛的推导</a></p></footer>
+</main>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t};
+const EPS=1e-8, A0=1/3, TOTAL=20, TEAL="#006c61", INK="#162c38", ORANGE="#a34221", MUTED="#506570";
+const fmt=(n,k=2)=>String(+n.toFixed(k)).replace(/^-/,"−");
+const frac=(s)=>{const [p,q]=s.split("/").map(Number);return p/q};
+const near=(a,b)=>Math.abs(a-b)<EPS;
+const pair=([l,r])=>"["+fmt(l)+", "+fmt(r)+"]";
+const cover=arr=>arr.reduce((sum,[a,b])=>sum+Math.max(0,b-a),0);
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+function merge(arr){
+  let ans=[];
+  for(const [a,b] of arr.map(t=>t.slice()).sort((a,b)=>a[0]-b[0])){
+    if(b<a-EPS)continue;
+    let last=ans[ans.length-1];
+    if(last && a<=last[1]+EPS) last[1]=Math.max(last[1],b);
+    else ans.push([a,Math.max(a,b)]);
+  }
+  return ans;
+}
+function pieces(A,p){
+  const out=[];
+  for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++){
+    const l=A[i][0],r=A[j][1],m=cover(A.slice(i,j+1));
+    const z=p<=.5?m/(2*p):(r-l-m)/(2*(1-p));
+    const [left,right]=p<=.5?[r-z,l+z]:[l+z,r-z];
+    out.push({i:i+1,j:j+1,l:left,r:right});
+  }
+  const order=[11,12,22,13,23,33];
+  return out.sort((u,v)=>order.indexOf(u.i*10+u.j)-order.indexOf(v.i*10+v.j));
+}
+function bound(p){
+  if(p<=.5){let t=.5/p;return 2*t-1+Math.max(2*t/3,t*(t+2)/(2*(t+1)))}
+  let k=.5/(1-p);return 1+Math.max(2/(3*k),(k+2)/(2*k*k+3*k-1));
+}
+function form(p,kind){
+  if(kind==="sample")return [4,6,11,23];
+  if(kind==="one")return [4,6,0,0];
+  if(p<=.5){
+    const t=.5/p;
+    if(t>=2 || kind==="equal")return [20/3,20/3,(t-2/3)*20,(t-2/3)*20];
+    const a=10/(t+1),b=t*a;
+    return [a,b,b+(t-1)*(a+b),t*10+(t-1)*(b+10)];
+  }
+  const k=.5/(1-p),d=20/(2*k*k+3*k-1);
+  if(k*k>=2 || kind==="equal")return [20/3,20/3,20/(3*k),20/(3*k)];
+  return [k*d,(k*k+k-1)*d,d,(k+1)*d];
+}
+function model(a,b,g,h,p){
+  const c=20-a-b,A=merge([[0,a],[a+g,a+b+g],[a+b+g+h,20+g+h]]),K=pieces(A,p);
+  const H=merge(K.map(s=>[s.l,s.r]));
+  const len=cover(H),first=H[0][0],last=H[H.length-1][1],pad=Math.max(3,(last-first)*.09);
+  return {a,b,c,g,h,p,A,H,K,len,first,last,left:Math.floor(first-pad),right:Math.ceil(last+pad),cap:bound(p)};
+}
+function displacement(a,b,g,h){
+  const c=20-a-b;
+  function distance(first,firstGap,secondGap){
+    const diffs=[first-4,first+firstGap-15,first+firstGap+b-21,first+b+firstGap+secondGap-44,20+firstGap+secondGap-54];
+    return diffs.reduce((s,d)=>s+Math.abs(d),0);
+  }
+  return Math.min(distance(a,g,h),distance(c,h,g));
+}
+function quarterFamily(cursor){
+  const b=(2+cursor/100)/9,a=1/3-b/2,c=1-a-b;
+  return [20*a,20*b,20*(2/3-b+a+b),20*(2/3+b+b+c)];
+}
+function attaining(e){return [4+8*e/3,6-6*e,11+7*e/3,23-19*e/3]}
+function hit(A,x,r){return A.reduce((n,[l,u])=>n+Math.max(0,Math.min(u,x+r)-Math.max(l,x-r)),0)}
+function bestWindow(A,x){
+  let value=-1,radius=0;
+  for(const e of A.flat()){
+    const r=Math.abs(x-e);
+    if(r<1e-10)continue;
+    const share=hit(A,x,r)/(2*r);
+    if(share>value+1e-10 || (Math.abs(share-value)<1e-10 && r<radius)){
+      radius=r;value=share;
+    }
+  }
+  return {value,radius};
+}
+let m=model(4,6,11,23,A0), x=27,r=30,hidden=false,kind="sample",auto=false,pxScale;
+const line=$("line");
+function draw(){
+  const W=Math.max(240,line.clientWidth), H=W<480?180:190;
+  const mobile=W<480,margin=mobile?12:17;
+  line.setAttribute("viewBox","0 0 "+W+" "+H);line.setAttribute("height",H);
+  const {left,right,A,H:green,p}=m;
+  const X=t=>margin+(W-2*margin)*(t-left)/(right-left);
+  const limit=t=>clamp(X(t),margin,W-margin);
+  pxScale={margin,W,left,right};
+  const fs=mobile?11:13;
+  let code="";
+  function txt(u,v,s,color=INK,pos="middle",size=fs,weight=400){
+    code+='<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+pos+'" font-weight="'+weight+'">'+s+"</text>";
+  }
+  function stroke(a,b,c,d,col,width=1,dash=""){
+    code+='<path d="M '+a+' '+b+' L '+c+' '+d+'" stroke="'+col+'" fill="none" stroke-width="'+width+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  }
+  function rect(u,y,w,h,fill,rad=2){
+    code+='<rect x="'+u+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="'+rad+'" fill="'+fill+'"/>';
+  }
+  let xl=limit(x-r),xr=limit(x+r),cx=X(x);
+  const L=margin,R=W-margin;
+  txt(L,20,"当前窗口",ORANGE,"start",fs,600);txt(R,20,"x = "+fmt(x)+"     r = "+fmt(r),ORANGE,"end",fs,600);
+  rect(xl,35,xr-xl,60,"#fff0e4",3);
+  stroke(xl,35,xr,35,ORANGE,1.6);
+  for(let [u,z,sign] of [[xl,x-r,1],[xr,x+r,-1]]){
+    if(z<left || z>right){
+      stroke(u,35,u+6*sign,30,ORANGE,1.7);stroke(u,35,u+6*sign,40,ORANGE,1.7)
+    }else stroke(u,33,u,94,ORANGE,1.1,"4 3");
+  }
+  stroke(L,76,R,76,"#bccbc6");
+  let step=[1,2,5,10,20,25,50,100].find(s=>(right-left)/s<= (W-30)/47) || 100;
+  for(let t=Math.ceil(left/step)*step;t<=right+EPS;t+=step){
+    const here=X(t);stroke(here,84,here,89,"#a8b9b5");
+    txt(here,104,fmt(t),MUTED,"middle",fs);
+  }
+  for(const [a,b] of A){
+    rect(X(a),69,X(b)-X(a),14,INK);
+    if(X(b)-X(a)>(Number.isInteger(b-a)?14:34))txt((X(a)+X(b))/2,61,fmt(b-a),INK,"middle",fs,600);
+  }
+  txt(L,130,hidden?"绿色总长待揭晓":"所有合格点",TEAL,"start",fs,600);
+  if(!hidden){
+    stroke(L,148,R,148,"#c6d4d2",1);
+    for(const [a,b] of green){
+      rect(X(a),141,Math.max(.9,X(b)-X(a)),14,TEAL);
+    }
+    if(green.length===1)txt(R,130,"长 "+fmt(m.len,3),TEAL,"end",fs,600);
+    txt(X(m.first),173,fmt(m.first),TEAL,"middle",fs,600);
+    txt(X(m.last),173,fmt(m.last),TEAL,"middle",fs,600);
+  }else stroke(L,148,R,148,"#b8cbc6",2,"4 4");
+  stroke(cx,36,cx,156,ORANGE,1.7,"4 3");
+  code+='<circle cx="'+cx+'" cy="35" r="8.5" fill="'+ORANGE+'" stroke="white" stroke-width="2"/>';
+  code+='<circle cx="'+cx+'" cy="76" r="4.5" fill="'+ORANGE+'" stroke="white" stroke-width="1.5"/>';
+  line.innerHTML=code;
+  for(const [a,v] of [["min",left],["max",right],["now",x]])line.setAttribute("aria-valu"+(a==="now"?"enow":a==="min"?"emin":"emax"),String(v));
+}
+function probe(){
+  x=clamp(x,m.left,m.right);
+  const best=bestWindow(m.A,x);
+  if(auto)r=best.radius;
+  r=clamp(r,1e-9,m.right-m.left);
+  $("x").min=m.left;$("x").max=m.right;$("x").value=x;$("r").max=m.right-m.left;$("r").value=r;
+  put("xN",fmt(x));put("rN",fmt(r,r<.01?5:2));
+  let amount=hit(m.A,x,r),density=clamp(amount/(2*r),0,1),good=density+EPS>=m.p;
+  put("window","窗口 "+pair([x-r,x+r])+"  ·  黑色 / 全长");
+  const decimals=r<.01?5:2;
+  put("share",fmt(amount,decimals)+" / "+fmt(2*r,decimals)+" ≈ "+fmt(100*density,2)+"%");
+  put("judge",good?"达标":"未达标");$("judge").classList.toggle("ok",good);
+  $("maximize").setAttribute("aria-pressed",String(auto));
+  put("maximize",auto?"已跟随最佳半径":"取最佳半径");
+  put("best","这里最高可达 "+fmt(Math.min(1,best.value)*100,2)+"%"+(best.value+EPS>=m.p?"，该点合格。":"，该点不合格。"));
+  draw();
+}
+function explain(){
+  const low=m.p<=.5;
+  const n=m.K.length;
+  put("deriveName",n===6?"为什么只要看六段中心区间？":"合并后怎样算绿色总长？");
+  let body="";
+  const start=m.left,end=m.right;
+  function bar(l,r,col){
+    return '<i style="background:'+col+';left:'+((l-start)/(end-start)*100)+'%;width:'+((r-l)/(end-start)*100)+'%"></i>';
+  }
+  for(const s of m.K){
+    const empty=s.l>s.r+EPS,col=s.i===s.j?INK:s.j-s.i===2?ORANGE:TEAL;
+    body+='<div class="piece"><label style="color:'+col+'">K<sub>'+s.i+s.j+'</sub></label><div class="rail">'+(empty?"":bar(s.l,s.r,col))+'</div><span>'+(empty?"空集":pair([s.l,s.r]))+'</span></div>';
+  }
+  body+='<div class="piece union"><label>H</label><div class="rail">'+m.H.map(seg=>bar(seg[0],seg[1],TEAL)).join("")+'</div><span>总长 '+fmt(m.len,3)+'</span></div>';
+  $("pieces").innerHTML=body;
+  put("pieceNote","取并集，只算一次重叠部分。"+(low?"绿色范围为 ":"忽略有限端点后，绿色范围为 ")+m.H.map(pair).join(" ∪ ")+"。");
+  $("reason").innerHTML=low?
+   '<h3>先选连续几段黑色，再找窗口中心</h3><p>门槛记为 α。从第 i 段到第 j 段，最左端为 l，最右端为 u，黑色总长为 m。用半径 m / (2α) 框住它们，允许的中心范围为</p><div class="formula">K<sub>ij</sub> = [ u − m / (2α), &nbsp; l + m / (2α) ].</div><p>当 α ≤ 1/2 时，若最大合格窗口的边缘仍在黑段内部，增大一点半径，新增黑色至少能维持门槛。因此最大窗口会包含若干完整的连续黑段。</p><p>原例的橙色区间 [24, 30] 靠同时框住三段才补齐。在 x = 27，半径 30 已经够用，改成 27 则占比更高。</p>':
+   '<h3>门槛超过一半时，数窗口里的白色</h3><p>黑段内部都合格。在白隙内，合格窗口必须左右都碰到黑色。设接触的黑段从 i 到 j，最左端为 l，最右端为 u，各条白隙总长为 G。令 k = 1 / (2 − 2α)，加到黑段上的范围为</p><div class="formula">K<sub>ij</sub> = [ l + kG, &nbsp; u − kG ].</div><p>在这个范围内取半径 kG，就能让白色占比不超过门槛的补数。图中单段按整段计，有限个端点不影响总长。端点本身是否合格请看窗口下方的最大占比。</p>';
+}
+function render(){
+  const {a,b,c,g,h,A,H,len,cap,p}=m;
+  for(const [id,z] of Object.entries({a,b,g,h})){
+    $(id).value=z;
+    put(id+"N",fmt(z));
+  }
+  $("a").max=19-b;$("b").max=19-a;
+  $("a").value=a;$("b").value=b;put("cN",fmt(c));
+  [a,b,c].forEach((v,i)=>$("s"+(i+1)).style.width=(v*5)+"%");
+  document.querySelectorAll("[data-kind]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.kind===kind)));
+  put("titleLevel",$("alpha").value);
+  put("question",near(p,A0)?"绿色总长能超过 60 吗？":"怎样摆才能让绿色总长最大？");
+  put("kindText",kind==="one"?"三段首尾相接":"黑段长为 "+[a,b,c].map(v=>fmt(v)).join("、"));
+  put("coords","");let pointTitle=document.createElement("b");pointTitle.textContent="黑段";$("coords").append(pointTitle,document.createTextNode(A.map(pair).join(" ∪ ")));
+  put("blackCount",A.length+" 段黑色");
+  put("haloLen",hidden?"?":fmt(len,3));
+  put("factor",hidden?"?":fmt(len/20,4));
+  put("haloCount",hidden?"先猜总长":(H.length===1?"连成一段":"共 "+H.length+" 段"));
+  put("cap",hidden?"点上方揭晓":"最优比值 "+fmt(cap,4));
+  let story;
+  if(hidden)story="先猜一猜。改变窗口半径，找出白隙中也能标绿的点。";
+  else if(kind==="sample"&&near(p,A0))story="绿色从 −2 到 59，比 60 多出 1。选中白隙里的 27，试着一次框住三段黑色。";
+  else if(kind==="family")story="三段长度可以改变，绿色总长保持 260/3。拖动最下方的中段滑块，看看白隙怎样变化。";
+  else if(kind==="near")story="损失 "+fmt(61-len,3)+"，端点总偏差正好是它的 20 倍。展开下方的稳定性实验查看。";
+  else if(near(len/20,cap))story="这组摆法达到上界。保持门槛不变，试试只把一条白隙再拉长一点。";
+  else if(kind==="one")story="相邻黑段并成一段。拉开白隙，可能让更多点找到合格窗口。";
+  else if(kind==="equal"&&near(p,A0))story="三段等长，这样摆恰好得到 60。换成 4、6、10，再看看能多出多少。";
+  else story="离理论最大长度还差 "+fmt(20*cap-len,4)+"。可以调整黑段长度和两条白隙。";
+  put("story",story);
+  $("derivation").hidden=hidden;
+  $("stability").hidden=hidden;
+  $("ties").hidden=hidden;
+  const preview=quarterFamily(+$("middle").value);
+  const [aa,bb,gg,hh]=near(p,.25)&&kind==="equal"?[a,b,g,h]:preview;
+  put("middleN",fmt(preview[1]));
+  put("tieReading",(near(p,.25)&&(kind==="family"||kind==="equal")?"当前":"预览")+"的三段长度为 "+[aa,bb,20-aa-bb].map(v=>fmt(v)).join("、")+"。左右白隙分别为 "+fmt(gg)+"、"+fmt(hh)+"。");
+  [aa,bb,20-aa-bb].forEach((v,i)=>$("f"+(i+1)).style.width=(v*5)+"%");
+  const loss=Math.max(0,61-len),D=displacement(a,b,g,h);
+  if(near(p,A0)&&len>60+EPS){
+    put("distance",fmt(D,4)+" "+(near(D,20*loss)?"=":"≤")+" "+fmt(20*loss,4));
+    put("distInfo","绿色总长 "+fmt(len,4)+"，损失 "+fmt(loss,4)+"，端点总偏差为 "+fmt(D,4)+"。"+(near(D,20*loss)?"这组摆法恰好达到误差上界。":""));
+  }else{
+    put("distance","暂不满足条件");
+    put("distInfo","拖动损失滑块或试试 60.99，即可切换到门槛为 1/3、绿色总长大于 60 的例子。");
+  }
+  $("conceal").setAttribute("aria-pressed",String(hidden));
+  put("conceal",hidden?"揭晓答案":"先藏答案");
+  $("solve").hidden=hidden;
+  probe();explain();
+}
+function preset(which){
+  const p=frac($("alpha").value);
+  kind=which;m=model(...form(p,kind),p);
+  auto=false;
+  if(kind==="sample" && near(p,A0)){x=27;r=30}
+  else {x=(m.A[0][1]+(m.A[1]?.[0]??0))/2;r=bestWindow(m.A,x).radius}
+  render();
+}
+function reset(){
+  $("alpha").value="1/3";hidden=false;preset("sample");
+}
+function setLoss(e){
+  $("alpha").value="1/3";$("epsilon").value=e;put("epsN",fmt(e,3));
+  kind="near";auto=false;m=model(...attaining(e),A0);x=27;r=30;render();
+}
+function showFamily(){
+  $("alpha").value="1/4";kind="family";m=model(...quarterFamily(+$("middle").value),.25);
+  auto=true;x=(m.A[0][1]+m.A[1][0])/2;render();
+}
+$("middle").oninput=showFamily;
+$("useUnequal").onclick=showFamily;
+$("useEqual").onclick=()=>{$("alpha").value="1/4";preset("equal")};
+$("nearExample").onclick=()=>setLoss(.01);
+$("applyLoss").onclick=()=>setLoss(+$("epsilon").value);
+$("epsilon").oninput=()=>setLoss(+$("epsilon").value);
+$("witness").onclick=()=>{let prev=hidden;reset();hidden=prev;render()};
+$("reset").onclick=()=>{$("derivation").open=false;$("stability").open=false;$("ties").open=false;$("middle").value=50;$("epsilon").value=.01;put("epsN","0.01");reset()};
+$("solve").onclick=()=>preset("optimal");
+$("conceal").onclick=()=>{hidden=!hidden;render()};
+$("maximize").onclick=()=>{auto=!auto;probe()};
+$("alpha").onchange=()=>{m=model(m.a,m.b,m.g,m.h,frac($("alpha").value));if(["optimal","equal","near","family"].includes(kind))kind="custom";render()};
+document.querySelectorAll("[data-kind]").forEach(btn=>btn.onclick=()=>preset(btn.dataset.kind));
+for(const id of ["a","b","g","h"]){
+  $(id).oninput=()=>{
+    const vals={a:m.a,b:m.b,g:m.g,h:m.h};vals[id]=Number($(id).value);
+    m=model(vals.a,vals.b,vals.g,vals.h,m.p);kind="custom";render();
+  }
+}
+$("x").oninput=()=>{x=+$("x").value;probe()};
+$("r").oninput=()=>{auto=false;r=+$("r").value;probe()};
+function drag(ev){
+  const box=line.getBoundingClientRect(),v=(ev.clientX-box.left)*pxScale.W/box.width;
+  x=Math.round((m.left+(v-pxScale.margin)/(pxScale.W-2*pxScale.margin)*(m.right-m.left))*10)/10;
+  probe();
+}
+line.addEventListener("pointerdown",ev=>{if(ev.button!==0)return;line.setPointerCapture(ev.pointerId);drag(ev)});
+line.addEventListener("pointermove",ev=>{if(line.hasPointerCapture(ev.pointerId))drag(ev)});
+line.addEventListener("keydown",ev=>{
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;
+  ev.preventDefault();
+  const d=ev.shiftKey?1:.1;
+  x=ev.key==="Home"?m.left:ev.key==="End"?m.right:x+(ev.key==="ArrowLeft"?-d:d);probe()
+});
+window.addEventListener("resize",draw);
+render();
+</script>
+</body></html>

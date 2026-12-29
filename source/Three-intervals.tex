@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\def\useChinese{1}
+\input{style.tex}
+\def\rubric{测度与积分\quad / \quad 中心极大函数}
+\def\footlabel{研究笔记\quad · \quad 2026 年 12 月 24 日}
+\def\totalp{4}
+\hypersetup{pdftitle={涂黑三段，能影响多长的数轴？}}
+\begin{document}
+\eyebrow{概览 \quad / \quad 长度与平均值}
+\titleline{涂黑三段，能影响多长的数轴？}
+\panel{\large 在数轴上涂黑至多三段，总长为 20。若以某点为中心能画出一段，让黑色占其中至少三分之一，就把这点标成绿色。\\[4pt]
+\textbf{绿色总长会超过 60 吗？最多能有多长？}}
+\begin{center}
+\begin{tikzpicture}[x=.221cm,y=1cm, font=\sffamily\small]
+\draw[line,line width=.6pt](-3,0)--(61,0);
+\foreach \a/\b in {0/4,15/21,44/54} {\fill[ink] (\a,-.09) rectangle (\b,.09);
+\node[above] at (\a,.12) {\a};\node[above] at (\b,.12) {\b};}
+\fill[sea](-2,-.71)rectangle(59,-.48);
+\node[below,sea] at (-2,-.75){$-2$};\node[below,sea] at (59,-.75){59};
+\node[below,sea] at (28.5,-.75) {绿色总长 $61$};
+\node[anchor=west,ink] at (61,0){黑段};
+\node[anchor=west,sea] at (61,-.6){合格点};
+\end{tikzpicture}
+\end{center}
+\textbf{最大值是 \marked{61}。} 上图的摆法来自 \TDB{} 的记录 R151。下面给出匹配的上界，并说明在平移、左右翻转和改变区间端点开闭的意义下，达到最大值的摆法唯一。
+\sectionline{怎样证明没有更好的摆法？}
+\textbf{第一步，固定黑段。} 逐点尝试所有半径看起来是个无穷问题。第 2 页说明，只须检查连续几段黑色能够共同覆盖哪些中心。三段黑色至多给出六个中心区间。
+    
+\textbf{第二步，寻找额外的长度。} 第 3 页先把总黑长归一为 1。只看单段已经能覆盖一部分中心。合并相交的情形后，只需计算两条空隙还有多少可以补上。
+    
+\textbf{第三步，合并四条估计。} 第 4 页用权重 $4,3,6,1$ 消去不需要的变量，得到总长至多为黑长的 $61/20$ 倍。分析等号条件就能找回上图中的六个端点。
+\links{配套笔记 \texttt{Halo-all-levels.pdf} 讨论其他门槛和稳定性。英文笔记 \texttt{More-intervals.pdf} 研究增加黑段数后的问题。}
+
+\pstart
+\eyebrow{01 \quad / \quad 构造与定义}
+\titleline{多出的那一格从哪里来？}
+记 $|E|$ 为长度，$A$ 为黑段的并。区间 $[x-r,x+r]$ 内的黑色占比是
+\[
+ \frac{1}{2r}\int_{x-r}^{x+r}\I_A(t)\dd t
+ =\frac{|A\cap[x-r,x+r]|}{2r}.
+\]
+右端对 $r>0$ 的上确界叫作\key{中心极大函数} $M_c\I_A(x)$。令 $H=\{x:M_c\I_A(x)\ge1/3\}$。题目要找 $|H|/|A|$ 的最大值。黑段端点是否涂黑不影响积分，下文用闭区间。
+
+\sectionline{一个中心，只需检查六种选择}
+把黑段从左到右写成 $[l_i,r_i]$，略去零长度段，合并重叠或相接的部分。连续几段 $i,\ldots,j$ 的黑色总长记作 $m_{ij}$，中间的白色不计。想把这些段全部装进窗口，可以取半径 $3m_{ij}/2$。窗口能装下它们的中心恰为
+\[
+ \boxed{\quad K_{ij}=[\,r_j-3m_{ij}/2,\ l_i+3m_{ij}/2\,].\quad}
+\]
+左端点大于右端点时视为空集。每个这样的中心都合格。
+
+\textbf{为什么没有漏掉只截到半段的窗口？}\quad 在 $A$ 内或端点处，小窗口已经合格。在 $A$ 外，半径充分小或极大时占比趋于零，连续性保证上确界达到门槛时存在合格半径。所有合格半径都不超过 $3|A|/2$，故可取最大的一个。若它的某个边缘落在某段内部，将半径增加很小的 $\delta>0$，黑色至少增加 $\delta$，所需黑色仅增加 $2\delta/3$，与最大性矛盾。因此它覆盖完整的连续若干段，忽略只碰到的端点。于是 $H=\bigcup_{i\le j}K_{ij}$。
+
+\sectionline{把数字代回去}
+取 $A=[0,4]\cup[15,21]\cup[44,54]$。按中心的位置排出六段，得到
+\begin{center}
+\begin{tikzpicture}[x=.205cm,y=.48cm,font=\small]
+\foreach \j/\i/\a/\b/\cc in {1/11/-2/6/ink,2/12/6/15/sea,3/22/12/24/ink,4/13/24/30/copper,5/23/30/39/sea,6/33/39/59/ink}{
+\node[anchor=east,\cc] at (-3,-\j){$K_{\i}$};
+\fill[\cc] (\a,-\j-.13) rectangle (\b,-\j+.13);
+\node[anchor=west,\cc] at (60,-\j){$[\a,\b]$};}
+\foreach \n in {-2,6,15,24,30,39,59}\draw[line,dashed] (\n,-6.45)--(\n,-6.9);
+\fill[sea](-2,-7.12)rectangle(59,-6.88);
+\node[anchor=east,sea] at (-3,-7){$H$};\node[anchor=west,sea] at (60,-7){$[-2,59]$};
+\end{tikzpicture}
+\end{center}
+\panel[sand]{\textbf{值得指给观众看的位置是 $x=27$。} 取半径 $30$，窗口为 $[-3,57]$，其中恰有 $20$ 单位黑色。图中橙色区间 $[24,30]$ 靠一次框住三段才补齐。若只比较单段和相邻两段，就会漏掉它。}
+\links{构造及 $K_{ij}$ 的充分性来自 \TDB{} 的记录 R151，所有坐标乘了 20。最大半径论证补上了必要性。}
+
+\pstart
+\eyebrow{02 \quad / \quad 全局上界}
+\titleline{先扣掉单段就能覆盖的部分}
+平移或同比例缩放不改变长度比。以下设 $|A|=1$，三段长度为 $a,b,c$，所以 $a+b+c=1$。只靠第 $i$ 段得到的 $K_{ii}$ 在黑段左右各伸长该段长度的一半，三条单段区间的长度之和为 2。
+
+\sectionline{如果两条单段区间重叠，就把黑段合并}
+假设相邻两段为 $[0,a]$ 与 $[a+g,a+g+b]$，且 $0\le g\le(a+b)/2$。用同样长的一整段 $[t,t+a+b]$ 代替它们，其中
+\[
+ t=\max(0,g-a/2),\qquad 0\le t\le \min(g,b/2).
+\]
+新单段区间 $[t-(a+b)/2,t+3(a+b)/2]$ 同时含住原来的 $K_{11},K_{12},K_{22}$。例如，$t\le b/2$ 保住第一段的最左端，$t\ge g-a/2$ 保住第二段的最右端，$0\le t\le g$ 保住 $K_{12}$。
+
+若右边还有第三段，新两段共同产生的区间左端与原 $K_{13}$ 一样，右端为 $t+3/2$。它覆盖 $K_{13}$ 和 $K_{23}$，后一项利用了 $t\ge g-a/2$。若第三段在左，镜像即可。因此合并不会减少合格点的总长。
+
+只剩两段时，若仍重叠就再合并，最后一段给出总长 2。否则两条单段区间之间只有一个空隙，共同窗口最多从左右各伸入对方黑段长度的 $3/2$ 倍，故新增长度至多 $\tfrac32\min(a,b)\le3/4$，这里两段总长为 1。这样总长至多 $11/4$。
+
+\sectionline{剩下两条真正的空隙}
+将 $K_{11}$ 的右端移到 0，令两条空隙宽度为 $u,v\ge0$，记 $w=u+2b$。把第 2 页的公式展开，即得下表。
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{单段区间}&\textbf{左端}&\textbf{右端}\\
+$K_{11}$&$-2a$&$0$\\
+$K_{22}$&$u$&$w$\\
+$K_{33}$&$w+v$&$w+v+2c$\\
+\midrule
+$K_{12}$&$u-3a/2$&$3b/2$\\
+$K_{23}$&$w+v-3b/2$&$w+3c/2$\\
+\textcolor{copper}{$K_{13}$}&$w+v-3(a+b)/2$&$3(b+c)/2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=1cm,font=\small]
+\draw[line] (-3.4,0)--(13.4,0);
+\foreach \a/\b/\m/\lab in {-3/0/-1.5/11,3/7/5/22,11/13/12/33}{
+  \fill[ink] (\a,-.08) rectangle (\b,.08);
+  \node[above] at (\m,.1){$K_{\lab}$};}
+\foreach \x/\t in {0/0,3/u,7/w,11/w+v}\node[below] at (\x,-.13){$\t$};
+\draw[<->,>=Stealth,sea] (0,.03)--(3,.03) node[midway,above]{左隙 $u$};
+\draw[<->,>=Stealth,sea] (7,.03)--(11,.03) node[midway,above]{右隙 $v$};
+\end{tikzpicture}
+\end{center}
+\panel{表中后三行都不会越过最外侧端点。$K_{12}$ 至多补左隙，$K_{23}$ 至多补右隙。令 $x,y$ 分别为两隙内实际补到的长度，$F=x+y$。即使中间还有空白，也有 $|H|=2+F$。}
+
+\pstart
+\eyebrow{03 \quad / \quad 上界与取等}
+\titleline{四条长度不等式就够了}
+记左隙补了 $x$，右隙补了 $y$，合计 $F=x+y$。要证明的是 $F\le21/20$。先看不管怎样摆都成立的三个限制。
+\[
+ \boxed{\quad x\le 3a/2,\qquad y\le 3(a+b)/2,\qquad y\le 3c/2.\quad}
+\]
+用上一页的表就能读出它们。左隙里，$K_{12}$ 和 $K_{13}$ 的左端都不早于 $u-3a/2$。右隙里，从 $w$ 重新计数，只需看
+\[
+ K_{23}-w=[v-3b/2,\,3c/2],\qquad
+ K_{13}-w=[v-3(a+b)/2,\,3c/2-b/2-u].
+\]
+也就是说，右隙里能补到的部分既在最右边的 $3(a+b)/2$ 之内，又在最左边的 $3c/2$ 之内。
+
+\sectionline{什么时候非得同时用三段？}
+若两隙各自都只补了不超过 $3b/2$，则
+\[
+ F\le\min\big(3b,\,3(a+c)/2\big)=\min\big(3b,\,3(1-b)/2\big)\le1.
+\]
+因此，要想让绿色总长超过 3，至少一隙补了超过 $3b/2$。翻转数轴后，不妨设它是右隙。
+
+单靠 $K_{23}$ 最多补右隙的 $3b/2$。所以 $K_{13}$ 一定也进入了右隙，并且其右端 $3c/2-b/2-u$ 为正。即使不扣除二者的重叠，仍有
+\[
+ y\le 3b/2+(3c/2-b/2-u)=b+3c/2-u.
+\]
+加上 $x\le u$，就是需要的第四条不等式 \key{$F\le b+3c/2$}。
+
+\panel{\textbf{让三种黑段每单位长度的贡献相同。} 将四条上界加权，使右边 $a,b,c$ 的系数相同，左边 $x,y$ 的系数也相同。取权重 $4,3,6,1$ 即可。
+\[
+ \begin{aligned}
+ 10F&=4x+3y+6F+y\\
+ &\le 6a+\tfrac92(a+b)+6b+9c+\tfrac32c=\tfrac{21}2(a+b+c).
+ \end{aligned}
+\]
+故 $F\le21/20$，绿色总长 $\displaystyle|H|\le2+21/20=\textcolor{copper}{61/20}$。总黑长为 20 时，答案正是 61。}
+
+\sectionline{如何从上界反推摆法}
+等号要求四条估计同时取等。于是 $c=a+b=1/2$，$y=3/4$，$b=x=3a/2$，所以 $(a,b,c)=(1/5,3/10,1/2)$。第四条取等迫使 $u=x$。右隙的两段都在 $[v-3(a+b)/2,3c/2]$ 内，故 $y\le3/2-v$，结合 $v\ge y$ 得 $v=y$。这样就反推出第 2 页的摆法，允许平移、翻转与端点开闭变化。若绿色总长为 $60.99$，对齐后的六端点总偏差至多为 $0.2$，见推广笔记第 4 页。
+\links{精确上界和达到性已由 Lean 4.32.2 核验，见 \texttt{ThreeHalo.lean} 中的 \texttt{sharp}。唯一性还可由推广笔记的稳定性定理推出，已用 Lean 核验。一般极大不等式的背景见 \href{https://annals.math.princeton.edu/2003/157-2/p08}{Melas (2003)}。}
+
+\end{document}

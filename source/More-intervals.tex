@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\input{style.tex}
+\def\rubric{MEASURE THEORY \quad / \quad CENTERED AVERAGES}
+\def\footlabel{Research note for discussion \quad · \quad 24 December 2026}
+\def\totalp{4}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ii}{\mathbf{1}}
+\newcommand{\sH}{\tfrac32}
+\hypersetup{pdftitle={The one-third halo of a finite union of intervals}}
+\begin{document}
+\eyebrow{01 \quad / \quad SETUP AND REDUCTION}
+\titleline{The one-third halo of a finite\\union of intervals}
+\panel{Paint at most three intervals on a line, of total length twenty. Mark a point if some interval centered at that point is at least one-third black. Can the marked points have total length more than sixty?\\[4pt]
+\textbf{Yes. The largest possible length is 61.} An example is known. Page 2 proves optimality with four weighted inequalities. Pages 3--4 extend the analysis to more intervals.}
+
+For a nonempty finite union $A$ of bounded intervals of positive total length let
+\[
+ \HH(A)=\left\{x:\sup_{r>0}\frac{|[x-r,x+r]\cap A|}{2r}\ge\frac13\right\},
+ \qquad C_n=\sup_{\#\text{ intervals}\le n}\frac{|\HH(A)|}{|A|}.
+\]
+Endpoint conventions and singleton components have no effect. Write the disjoint black intervals in increasing order as $[l_i,r_i]$ with lengths $a_i$, and $m_{ij}=\sum_{k=i}^j a_k$. Then
+\[
+ \HH(A)=\bigcup_{i\le j} K_{ij},\qquad
+ K_{ij}=[r_j-\sH m_{ij},\,l_i+\sH m_{ij}].
+ \tag{1}
+\]
+Reversed endpoints give an empty interval. The radius $\sH m_{ij}$ proves inclusion from right to left. For $x$ outside the black intervals, the average is continuous in positive radii and tends to zero at both ends. For $x$ in a black interval a small radius already works. In either case a marked point admits a largest qualifying radius since all such radii are at most $\sH|A|$. If a window edge lay inside a black interval, increasing the radius by a small $\delta$ would gain at least $\delta$ black length at a cost of $2\delta/3$. Thus all black intervals met in positive length are covered in full, proving (1).
+
+\sectionline{Merge if single-interval halos overlap}
+The interval $K_{ii}$ adds half the black length on either side. If two consecutive black intervals are $[0,a]$ and $[a+g,a+g+b]$ with $g\le(a+b)/2$, replace both by $[z,z+a+b]$, where
+\[
+ z=\max(0,g-a/2)\le\min(g,b/2).
+\]
+No marked length is lost. For a consecutive block ending at the first interval, the rightmost black endpoint increases by $z+b\le3b/2$, and the new mass increases by $b$. For a block starting at the second interval the leftmost black endpoint moves left by $a+g-z\le3a/2$, and the mass increases by $a$. A block containing both gets a shorter span with unchanged mass. These comparisons in (1) prove the assertion, including the two singleton blocks. Iterate until the single-interval halos are disjoint.
+\links{The problem $C_3$ and the example on page 2 come from \TDB{}, record R151. The database lists this as a prospecting problem. For the broader weak-type inequality and related geometric reductions see A. D. Melas, \href{https://annals.math.princeton.edu/2003/157-2/p08}{\emph{Annals of Mathematics} 157 (2003)}. The arguments here are for review.}
+
+\pstart
+\eyebrow{02 \quad / \quad A SHARP BOUND BY HAND}
+\titleline{Where does the extra unit come from?}
+Take $A=[0,4]\cup[15,21]\cup[44,54]$. The six intervals in (1) cover $[-2,59]$.
+\begin{center}
+\begin{tikzpicture}[x=.207cm,y=.43cm,font=\small]
+\foreach \j/\i/\a/\b/\cc in {1/11/-2/6/ink,2/12/6/15/sea,3/22/12/24/ink,4/13/24/30/copper,5/23/30/39/sea,6/33/39/59/ink}{
+\node[anchor=east,\cc] at (-3,-\j){$K_{\i}$};
+\fill[\cc] (\a,-\j-.14) rectangle (\b,-\j+.14);
+\node[anchor=west,\cc] at (60,-\j){$[\a,\b]$};}
+\fill[sea](-2,-7.12)rectangle(59,-6.88);
+\node[anchor=east,sea] at (-3,-7){$\HH$};\node[anchor=west,sea] at (60,-7){$[-2,59]$};
+\end{tikzpicture}
+\end{center}
+\textbf{Normalize} the total black length to 1. After the merging step, the single-interval halos have total length 2. With just two intervals the gain in their gap is at most $3/2$ times the shorter black length by (1), giving $C_2\le11/4$.
+
+For three intervals of lengths $a,b,c$, let $u,v$ be the widths of the two gaps \emph{between single-interval halos}. Move the first halo's right end to 0 and let $w=u+2b$. Direct substitution gives
+\[
+ K_{12}=[u-\sH a,\sH b],\quad K_{23}-w=[v-\sH b,\sH c],
+ \quad K_{13}-w=[v-\sH(a+b),\sH c-b/2-u].
+\]
+No interval extends beyond the two outermost halos. Let $x,y$ be the lengths actually gained in the gaps $[0,u]$ and $[w,w+v]$, respectively, and $F=x+y$. Their endpoint constraints give
+\[
+ x\le\sH a,\qquad y\le\sH(a+b),\qquad y\le\sH c.
+\]
+If $x,y\le3b/2$, then $F\le\min(3b,3(1-b)/2)\le1$. Otherwise reflect so that $y>3b/2$. The contribution from $K_{23}$ is at most $3b/2$, so $K_{13}$ must enter the right gap. Its right endpoint relative to $w$ is positive, and hence
+\[
+ y\le3b/2+3c/2-b/2-u,\qquad F\le b+3c/2
+\]
+since $x\le u$. Now choose the weights to give the same coefficient to $a,b,c$.
+\panel{\[
+ 10F=4x+3y+6F+y
+ \le6a+\tfrac92(a+b)+6b+9c+\tfrac32c=\tfrac{21}2 .
+\]
+Therefore $\displaystyle C_3=2+\frac{21}{20}=\frac{61}{20}$.}
+All four inequalities must be equalities. Thus $c=a+b=1/2$, $x=b=3a/2$, $y=3/4$, and $u=x$. Both intervals in the right gap lie in $[v-3(a+b)/2,3c/2]$ relative to $w$, so $y\le3/2-v$ forces $v=y$. This recovers the displayed example uniquely up to the stated conventions, similarity and reflection.
+\links{Lean checks the sharp bound and its stability refinement in \texttt{ThreeHalo.lean} and \texttt{ThreeHaloStability.lean}.}
+
+\pstart
+\eyebrow{03 \quad / \quad MANY INTERVALS}
+\titleline{The linear inequalities for a cut}
+Put $K_{ii}=[L_i,R_i]$, with $L_1=0$, $R_i=L_i+2a_i$ and $L_{i+1}=R_i+u_i$, where $u_i\ge0$. Formula (1) becomes
+\[
+ K_{ij}=[P_{ij},Q_{ij}],\qquad
+ P_{ij}=L_j-\sH\sum_{h=i}^{j-1}a_h,\qquad
+ Q_{ij}=R_i+\sH\sum_{h=i+1}^j a_h .
+\]
+Both endpoints increase in \emph{each} index, even for an empty interval. In particular $K_{ij}\subset[L_i,R_j]$.
+
+\sectionline{Closing uncovered gaps}
+Remove all unmarked components inside $[0,R_n]$ by reducing each gap $u_i$ by its unmarked length. Translate each black interval left by the total length removed before $L_i$. The resulting nondecreasing map of the line collapses only unmarked open intervals, so it preserves the length of the marked set. For any $K_{ij}$ its new left endpoint shifts left by the displacement of $j$, and its right endpoint by that of $i$. Every point of $K_{ij}\subset[L_i,R_j]$ shifts by an amount between those two displacements. Its image therefore belongs to the new block.
+    
+The resulting union fills $[0,R_n]$. For a normalized configuration the length is $2+\sum_i u_i$. For each gap,
+\[
+ u_i\le \sH\min\left(\sum_{h\le i} a_h,\ \sum_{h>i} a_h\right)\le 3/4 .
+\]
+In fact every block entering that gap has $P\ge P_{1,i+1}$ and $Q\le Q_{i,n}$, so complete coverage requires $P_{1,i+1}\le R_i$ and $Q_{i,n}\ge L_{i+1}$.
+
+\sectionline{Cuts of the triangular array}
+Order pairs by $(i,j)\le(k,l)$ when $i\le k$ and $j\le l$. For any nonempty proper downward closed family $D$, denote its maximal cells by $D^+$ and the minimal cells of its complement by $D^-$. Complete coverage implies
+\[
+ \boxed{\quad \max_{p\in D^+,\,q\in D^-}\big(Q_p-P_q\big)\ge0 .\quad}\tag{2}
+\]
+Otherwise all intervals in $D$ end before all those outside $D$ begin, leaving a gap between the first and last singleton halos. The positive row lengths of $D$ strictly decrease and are a subset of $\{1,\ldots,n\}$. Conversely every such subset defines one downward closed family, so there are $2^n-2$ cuts.
+
+\sectionline{A verifiable proof by cases}
+The checker starts with nonnegative variables, $\sum a_i\le1$, the gap bounds and, by reflection, $u_1\le u_{n-1}$. If necessary it branches on a cut, taking every possible maximizing pair in (2). For each pair it imposes $Q_p-P_q\ge0$, $Q_p\ge Q_{p'}$ and $P_q\le P_{q'}$ on that cut. Every genuine configuration is in at least one child. At each leaf it verifies a nonnegative integer combination of the available inequalities giving $d\sum_i u_i\le b$ with $d>0$ and $b/d$ at most the claimed gap bound. This is an identity in the original variables. The simplex search only finds the coefficients. Every leaf bound and every branch constraint is checked with integers.
+\links{The mass inequality is a relaxation containing all normalized inputs. Configurations that merged earlier are covered by the previous values of $C_n$, which increase strictly in the finite table.}
+
+\pstart
+\linespread{1.01}\selectfont
+\eyebrow{04 \quad / \quad CONSTRUCTIONS}
+\titleline{Splitting an end to gain length}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}clll@{}}
+\toprule
+$n$&$C_n$& One list of black lengths & Twice the gaps $u_i$\\\midrule
+1 & $2$ & $1$ & none\\
+2 & $11/4$ & $1,1$ & $3$\\
+3 & $61/20$ & $4,6,10$ & $12,30$\\
+4 & $16/5$ & $3,3,7,7$ & $9,18,21$\\
+5 & $65/19$ & $3,3,7,3,3$ & $9,18,18,9$\\
+6 & $334/95$ & $15,15,35,15,9,6$ & $45,90,90,45,18$\\
+7 & $343/95$ & $6,9,15,35,15,9,6$ & $18,45,90,90,45,18$\\
+8 & $1733/475$ & $30,45,75,175,75,45,18,12$ & $90,225,450,450,225,90,36$\\
+9 & $1751/475$ & $12,18,45,75,175,75,45,18,12$ & $36,90,225,450,450,225,90,36$\\\bottomrule
+\end{tabular*}
+\end{center}
+To reconstruct the black intervals, insert white length $u_i+(a_i+a_{i+1})/2$ between consecutive black lengths. The checker verifies (1) on each row and the upper bounds by page 3.
+    
+\sectionline{A construction for arbitrary $n$}
+In the five-interval configuration the following chain covers the entire halo. Coordinates are measured from the first halo's left endpoint.
+\[
+\begin{array}{c|rrrrrr}
+  ij&11&12&22&13&23&33\\\hline
+ P&0&6&10.5&16.5&21&25.5\\
+ Q&6&10.5&16.5&21&27&39.5
+ \end{array}
+\]
+The remaining blocks are the mirror images across $65/2$. Every block in this chain touching an end index, other than a singleton, has length at least $3/2$ times the corresponding end mass. No chosen block uses both ends.
+
+Replace the final black mass $m$ by an inner mass $p=3m/5$ and a new end mass $q=2m/5$, separated by a new single-halo gap $u=p$. Earlier masses and single-halo gaps stay fixed. A former nonsingleton terminal block $[P,Q]$ becomes two blocks
+\[
+ [P,Q-3q/2],\qquad [P+3p/2,Q].
+\]
+They overlap or touch by the length assumption. The second has length at least $3q/2$, so the condition persists at the new end. Relative to the old final singleton's left end, its replacement contributes
+\[
+ [0,2p],\quad[3p/2,3p],\quad[3p,3p+2q].
+\]
+These cover the former singleton and extend the right end by $p$. The middle one also has length at least $3q/2$. The other end remains available for the reflected operation.
+
+\panel{After $l$ splits on the left and $r$ on the right, summing two geometric series gives
+\[
+ C_{5+l+r}\ \ge\ \frac{71-3(2/5)^l-3(2/5)^r}{19},
+ \qquad \sup_n C_n\ \ge\ \frac{71}{19}.
+\]
+The exact supremum over arbitrary numbers of intervals remains undetermined here.}
+\links{Run \texttt{check\_many\_intervals.cpp} with argument 9 to reproduce all rows. The proof uses C++17 with signed 128-bit integer products. The Lean proof covers $C_3$ separately.}
+\end{document}

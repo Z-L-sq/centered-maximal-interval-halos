@@ -1,0 +1,20 @@
+name: Finite checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce finite checks
+        working-directory: checks
+        run: |
+          python3 check_intervals.py --full
+          python3 check_examples.py
+          node verify_demo.js
+          g++ -O3 -std=c++17 check_many_intervals.cpp -o check_many_intervals
+          ./check_many_intervals 9

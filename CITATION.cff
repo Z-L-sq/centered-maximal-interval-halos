@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the repository and the commit you used."
+authors:
+  - name: "ZLsq"
+title: "Centered maximal halos of finite unions of intervals"
+repository-code: "https://github.com/Z-L-sq/centered-maximal-interval-halos"
+type: software
